@@ -1,0 +1,33 @@
+---
+tipo: moc
+estado: activo
+actualizado: 2026-08-01
+tags: [inicio, moc]
+---
+# MOC Yasta - Inicio
+
+Bienvenido a la bóveda de documentación de **Yasta**.
+
+## Contexto
+- [[Vision]] - ¿Qué es Yasta?
+- [[Estado-actual]] - En qué estamos trabajando ahora.
+
+## Arquitectura
+- [[Esquema-base-datos]] - Modelo de datos.
+- [[Maquina-estados]] - Ciclo de vida de una solicitud.
+- [[Automatizaciones]] - Edge Functions, Cron y Webhooks.
+- [[Estructura-monorepo]] - Organización del código.
+
+## Planificación
+- [[Roadmap]] - Fases de construcción.
+- [[Riesgos-y-decisiones]] - Riesgos y pendientes.
+
+## Decisiones (ADRs)
+- [[ADR-001-Nombre-Yasta]]
+- [[ADR-002-Validacion-manual]]
+- [[ADR-003-Pagos-payout-manual]]
+- [[ADR-004-Notificaciones-push]]
+- [[ADR-005-IA-minima]]
+
+## Bitácora
+- [[2026-08-01]] - Planificación inicial.
