@@ -1,3 +1,5 @@
+export const metadata = { title: "Mis servicios | Yasta" };
+
 export default function MisServiciosPage() {
   return (
     <main className="container" style={{ paddingTop: "calc(var(--header-height) + 2rem)" }}>

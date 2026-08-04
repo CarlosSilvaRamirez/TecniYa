@@ -1,7 +1,7 @@
 ---
 tipo: moc
 estado: activo
-actualizado: 2026-08-01
+actualizado: 2026-08-03
 tags: [inicio, moc]
 ---
 # MOC Yasta - Inicio
@@ -11,6 +11,7 @@ Bienvenido a la bóveda de documentación de **Yasta**.
 ## Contexto
 - [[Vision]] - ¿Qué es Yasta?
 - [[Estado-actual]] - En qué estamos trabajando ahora.
+- [[Usuarios-de-prueba]] - Credenciales del entorno de desarrollo.
 
 ## Arquitectura
 - [[Esquema-base-datos]] - Modelo de datos.
@@ -31,3 +32,4 @@ Bienvenido a la bóveda de documentación de **Yasta**.
 
 ## Bitácora
 - [[2026-08-01]] - Planificación inicial.
+- [[2026-08-03]] - Cimientos: trigger de perfiles, RLS completo, seed y monorepo.

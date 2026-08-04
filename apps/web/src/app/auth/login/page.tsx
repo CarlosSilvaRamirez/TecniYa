@@ -1,77 +1,48 @@
-export default function LoginPage() {
+import { redirect } from "next/navigation";
+import { obtenerSesion, RUTA_POR_ROL, rutaSeguraODefecto } from "@/lib/auth";
+import { FormularioLogin } from "./formulario-login";
+import estilos from "../auth.module.css";
+
+export const metadata = { title: "Inicia sesión | Yasta" };
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; verificar?: string }>;
+}) {
+  const { next, verificar } = await searchParams;
+
+  // Si ya hay sesión, no tiene sentido mostrar el login.
+  const sesion = await obtenerSesion();
+  if (sesion) {
+    redirect(rutaSeguraODefecto(next, RUTA_POR_ROL[sesion.role]));
+  }
+
   return (
-    <main
-      className="container"
-      style={{
-        paddingTop: "calc(var(--header-height) + 3rem)",
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <div
-        className="card"
-        style={{ maxWidth: 420, width: "100%", textAlign: "center" }}
-      >
-        <h1 style={{ fontSize: "1.75rem", marginBottom: "0.5rem" }}>
-          Inicia sesión
-        </h1>
-        <p
-          style={{
-            color: "var(--color-text-secondary)",
-            marginBottom: "1.5rem",
-          }}
-        >
-          Ingresa a tu cuenta de Yasta.
-        </p>
+    <main className={estilos.pantalla}>
+      <div className={estilos.tarjeta}>
+        <a href="/" className={`${estilos.volver} animate-fade-in`}>
+          ← Volver al inicio
+        </a>
 
-        <form
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-          }}
-        >
-          <input
-            type="email"
-            placeholder="Correo electrónico"
-            id="login-email"
-            required
-            style={{
-              padding: "0.75rem 1rem",
-              borderRadius: "var(--radius-md)",
-              border: "1px solid var(--color-border)",
-              background: "var(--color-bg)",
-              color: "var(--color-text)",
-              fontSize: "1rem",
-              fontFamily: "var(--font-sans)",
-              outline: "none",
-            }}
-          />
-          <input
-            type="password"
-            placeholder="Contraseña"
-            id="login-password"
-            required
-            style={{
-              padding: "0.75rem 1rem",
-              borderRadius: "var(--radius-md)",
-              border: "1px solid var(--color-border)",
-              background: "var(--color-bg)",
-              color: "var(--color-text)",
-              fontSize: "1rem",
-              fontFamily: "var(--font-sans)",
-              outline: "none",
-            }}
-          />
-          <button type="submit" className="btn btn-primary" id="login-submit">
-            Entrar
-          </button>
-        </form>
+        <div className="card animate-scale-up">
+          <h1 className={`${estilos.titulo} animate-fade-in-up delay-100`}>Inicia sesión</h1>
+          <p className={`${estilos.subtitulo} animate-fade-in-up delay-200`}>Ingresa a tu cuenta de Yasta.</p>
 
-        <p style={{ marginTop: "1.5rem", color: "var(--color-text-muted)" }}>
-          ¿No tienes cuenta?{" "}
-          <a href="/auth/registro">Regístrate gratis</a>
-        </p>
+          {verificar ? (
+            <p className={`${estilos.aviso} animate-fade-in-up delay-300`} style={{ marginBottom: "1rem" }}>
+              Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.
+            </p>
+          ) : null}
+
+          <div className="animate-fade-in-up delay-300">
+            <FormularioLogin siguiente={next} />
+          </div>
+
+          <p className={`${estilos.pie} animate-fade-in-up delay-400`}>
+            ¿No tienes cuenta? <a href="/auth/registro">Regístrate gratis</a>
+          </p>
+        </div>
       </div>
     </main>
   );

@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Build
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Entorno (nunca versionar credenciales)
+.env
+.env.local
+.env.*.local
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

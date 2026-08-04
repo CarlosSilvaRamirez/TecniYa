@@ -37,7 +37,7 @@ CREATE TABLE public.technicians (
   selfie_url TEXT,
   status tech_status NOT NULL DEFAULT 'pending_review',
   is_new BOOLEAN NOT NULL DEFAULT TRUE,
-  base_location GEOGRAPHY(Point, 4326),
+  base_location extensions.geography(Point, 4326),
   coverage_radius_meters INTEGER NOT NULL DEFAULT 5000,
   rating_avg NUMERIC(3,2) NOT NULL DEFAULT 0.0,
   rating_count INTEGER NOT NULL DEFAULT 0,
@@ -93,7 +93,7 @@ CREATE TABLE public.service_requests (
   trade_id UUID NOT NULL REFERENCES public.trades(id),
   description TEXT NOT NULL,
   photos TEXT[],
-  location GEOGRAPHY(Point, 4326) NOT NULL,
+  location extensions.geography(Point, 4326) NOT NULL,
   address TEXT NOT NULL,
   urgency TEXT,
   estimated_price_min NUMERIC(10,2),
@@ -285,7 +285,7 @@ RETURNS TABLE (
   distance_meters FLOAT
 ) AS $$
 DECLARE
-  v_request_location GEOGRAPHY(Point, 4326);
+  v_request_location extensions.geography(Point, 4326);
   v_trade_id UUID;
 BEGIN
   SELECT location, trade_id INTO v_request_location, v_trade_id 
