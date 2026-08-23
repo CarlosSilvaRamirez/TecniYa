@@ -1,222 +1,262 @@
-import styles from "./page.module.css";
+import Link from "next/link";
+import { obtenerSesion, RUTA_POR_ROL } from "@/lib/auth";
+import { MarcaYasta } from "@/components/marca-yasta";
+import { BotonTema } from "@/components/tema";
+import estilos from "./page.module.css";
 
-const TRADES = [
+export const metadata = {
+  title: "Yasta | Técnicos a domicilio en Piura",
+  description:
+    "Se malogró algo en casa y necesitas un técnico de verdad. Verificamos su DNI, el precio se cierra antes de empezar y tu pago queda guardado hasta que confirmes.",
+};
+
+/** Lo que le vendemos al cliente: confianza, precio y respaldo. En ese orden. */
+const PARA_CLIENTE = [
   {
-    icon: "⚡",
-    name: "Electricista",
-    desc: "Instalaciones, reparaciones y cortos circuitos",
+    clave: "Verificado",
+    titulo: "No entra cualquiera a tu casa",
+    texto:
+      "Revisamos el DNI de cada técnico a mano antes de dejarlo trabajar. Y ves su calificación real, puesta solo por gente que le pagó.",
   },
   {
-    icon: "🔧",
-    name: "Gasfitero",
-    desc: "Tuberías, fugas, instalaciones sanitarias",
+    clave: "Precio cerrado",
+    titulo: "Sabes cuánto antes de empezar",
+    texto:
+      "El técnico lee tu problema y te pone el monto. Lo aceptas o no. Nada de «esto salió más caro» a mitad del trabajo.",
   },
   {
-    icon: "🎨",
-    name: "Pintor",
-    desc: "Interiores, exteriores y acabados especiales",
-  },
-  {
-    icon: "❄️",
-    name: "Aire Acondicionado",
-    desc: "Instalación, mantenimiento y reparación",
-  },
-  {
-    icon: "🪚",
-    name: "Carpintero",
-    desc: "Muebles a medida, reparaciones y puertas",
-  },
-  {
-    icon: "🧱",
-    name: "Albañil",
-    desc: "Construcción, remodelación y acabados",
+    clave: "Pago protegido",
+    titulo: "Tu plata no se mueve hasta que digas",
+    texto:
+      "Guardamos el pago y se lo entregamos al técnico solo cuando confirmas que quedó bien. Si no llega, te lo devolvemos.",
   },
 ];
 
-const STEPS = [
+/** Lo que le vendemos al técnico: trabajo, control y cobro seguro. */
+const PARA_TECNICO = [
   {
-    number: "01",
-    title: "Describe tu problema",
-    desc: "Cuéntanos qué necesitas, sube fotos si quieres. Nuestra IA clasifica tu solicitud.",
+    clave: "Tu zona",
+    titulo: "El trabajo te llega al teléfono",
+    texto:
+      "Solo solicitudes de tus oficios y del radio que tú marcaste. Deja de repartir volantes y de esperar que suene.",
   },
   {
-    number: "02",
-    title: "Conectamos al mejor técnico",
-    desc: "Buscamos técnicos verificados cerca de ti. En minutos tendrás uno asignado.",
+    clave: "Tú cotizas",
+    titulo: "El precio lo pones tú",
+    texto:
+      "Lees el problema, pones tu monto y recién ahí aceptas. Sin subastas, sin regateo, sin bajar tarifas para ganar el trabajo.",
   },
   {
-    number: "03",
-    title: "Pago seguro",
-    desc: "Paga con Mercado Pago. Retenemos el dinero hasta que confirmes que el trabajo fue bien.",
+    clave: "Cobro seguro",
+    titulo: "Sales con el pago ya hecho",
+    texto:
+      "El cliente paga antes de que salgas de tu casa. Te liquidamos por Yape cada lunes, con la referencia de la operación.",
   },
 ];
 
-const STATS = [
-  { value: "500+", label: "Técnicos verificados" },
-  { value: "< 15min", label: "Tiempo promedio de match" },
-  { value: "4.8★", label: "Calificación promedio" },
-  { value: "100%", label: "Pago protegido" },
-];
+export default async function Home() {
+  const sesion = await obtenerSesion();
 
-export default function Home() {
   return (
-    <>
-      {/* Header */}
-      <header className={styles.header} id="header">
-        <div className={`container ${styles.headerInner}`}>
-          <a href="/" className={styles.logo} id="logo">
-            <span className={styles.logoIcon}>⚡</span>
-            Yasta
-          </a>
-          <nav className={styles.nav} id="main-nav">
-            <a href="#servicios">Servicios</a>
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="/auth/login" className="btn btn-primary" id="cta-login">
-              Iniciar sesión
-            </a>
-          </nav>
-        </div>
-      </header>
+    <div className={estilos.pagina}>
+      {/* ==================================================================
+          Promesa. Un solo golpe, a página completa.
+         ================================================================== */}
+      <section className={estilos.promesa}>
+        <header className={estilos.cabecera}>
+          <div className={`container ${estilos.cabeceraInterior}`}>
+            <Link href="/" className={estilos.marcaPortada} aria-label="Yasta, inicio">
+              <MarcaYasta tamano={28} />
+            </Link>
 
-      {/* Hero */}
-      <section className={styles.hero} id="hero">
-        <div className={styles.heroBgOrbs}>
-          <div className={styles.orbPrimary} />
-          <div className={styles.orbAccent} />
-        </div>
-        <div className={`container ${styles.heroContent}`}>
-          <div className={styles.heroText}>
-            <span className="badge badge-primary animate-fade-in">
-              🚀 Disponible en Piura
-            </span>
-            <h1 className="animate-fade-in-up">
-              Tu técnico de confianza,{" "}
-              <span className="gradient-text">a un tap</span>
+            <div className={estilos.cabeceraAcciones}>
+              <BotonTema />
+              {sesion ? (
+                <Link href={RUTA_POR_ROL[sesion.role]} className={estilos.entrar}>
+                  Ir a mi panel
+                </Link>
+              ) : (
+                <Link href="/auth/login" className={estilos.entrar}>
+                  Entrar
+                </Link>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <div className="container">
+          <div className={estilos.promesaInterior}>
+            <h1 className={estilos.titular}>
+              Se malogró.
+              <br />
+              <span className={estilos.sello}>Yasta</span>
             </h1>
-            <p className={`${styles.heroSubtitle} animate-fade-in-up delay-200`}>
-              Conectamos clientes con técnicos independientes verificados.
-              Electricistas, gasfiteros, pintores y más — en minutos, con pago
-              protegido.
+
+            <p className={estilos.bajada}>
+              Técnicos verificados de tu distrito, en Piura. Precio cerrado antes de
+              empezar y tu pago guardado hasta que confirmes.
             </p>
-            <div className={`${styles.heroCtas} animate-fade-in-up delay-300`}>
-              <a
-                href="/auth/registro"
-                className="btn btn-primary btn-lg"
-                id="cta-hero-register"
-              >
-                Solicitar un técnico
-              </a>
-              <a
-                href="/auth/registro?role=technician"
-                className="btn btn-secondary btn-lg"
-                id="cta-hero-technician"
-              >
+
+            {/* Las dos puertas: cada una pintada del color de su apartado. */}
+            <div className={estilos.puertas}>
+              <Link href="#clientes" className={`${estilos.puerta} ${estilos.puertaCliente}`}>
+                <span className={estilos.puertaClave}>Necesito ayuda</span>
+                <span className={estilos.puertaTitulo}>Busco un técnico →</span>
+                <span className={estilos.puertaPie}>
+                  Electricista, gasfitero, pintor y 13 oficios más.
+                </span>
+              </Link>
+
+              <Link href="#tecnicos" className={`${estilos.puerta} ${estilos.puertaTecnico}`}>
+                <span className={estilos.puertaClave}>Tengo el oficio</span>
+                <span className={estilos.puertaTitulo}>Soy técnico →</span>
+                <span className={estilos.puertaPie}>
+                  Recibe trabajos de tu zona y cobra seguro.
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main id="contenido">
+        {/* ==================================================================
+            Apartado 1 — CLIENTE. Papel.
+           ================================================================== */}
+        <section className={`${estilos.apartado} ${estilos.apartadoCliente}`} id="clientes">
+          <div className="container">
+            <p className={estilos.rotulo}>Para clientes</p>
+            <h2 className={estilos.titulo}>Un técnico de verdad, hoy.</h2>
+            <p className={estilos.entradilla}>
+              Describes qué se malogró, compartes tu ubicación y listo. Avisamos a los
+              técnicos verificados que están cerca; el primero que acepta te pone precio.
+            </p>
+
+            <div className={estilos.argumentos}>
+              {PARA_CLIENTE.map((punto) => (
+                <article key={punto.clave} className={estilos.argumento}>
+                  <p className={estilos.argumentoClave}>{punto.clave}</p>
+                  <h3 className={estilos.argumentoTitulo}>{punto.titulo}</h3>
+                  <p className={estilos.argumentoTexto}>{punto.texto}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className={estilos.remate}>
+              <Link href="/auth/registro" className={estilos.boton}>
+                Pedir un técnico
+              </Link>
+              <span className={estilos.remateNota}>
+                Gratis · Toma menos de un minuto
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            Apartado 2 — TÉCNICO. Tinta.
+           ================================================================== */}
+        <section className={`${estilos.apartado} ${estilos.apartadoTecnico}`} id="tecnicos">
+          <div className="container">
+            <div className={estilos.tecnicoRejilla}>
+              <div>
+                <p className={estilos.rotulo}>Para técnicos</p>
+                <h2 className={estilos.titulo}>Deja de buscar clientes.</h2>
+                <p className={estilos.entradilla}>
+                  Te registras, verificamos tu DNI y empiezas a recibir solicitudes de tu
+                  zona. Sin mensualidad y sin pagar por «contactos» que nunca contestan.
+                </p>
+
+                <div className={estilos.argumentos}>
+                  {PARA_TECNICO.map((punto) => (
+                    <article key={punto.clave} className={estilos.argumento}>
+                      <p className={estilos.argumentoClave}>{punto.clave}</p>
+                      <h3 className={estilos.argumentoTitulo}>{punto.titulo}</h3>
+                      <p className={estilos.argumentoTexto}>{punto.texto}</p>
+                    </article>
+                  ))}
+                </div>
+
+                <div className={estilos.remate}>
+                  <Link href="/auth/registro?role=technician" className={estilos.boton}>
+                    Quiero recibir trabajos
+                  </Link>
+                  <span className={estilos.remateNota}>
+                    15 % de comisión · Sin mensualidad
+                  </span>
+                </div>
+              </div>
+
+              {/* Lo que le aparece al técnico cuando entra una solicitud. */}
+              <div>
+                <div className={estilos.muestra} aria-hidden="true">
+                  <div className={estilos.muestraCabecera}>
+                    <span className={estilos.muestraRubro}>Gasfitero</span>
+                    <span className={estilos.muestraUrgencia}>Urgente</span>
+                  </div>
+
+                  <p className={estilos.muestraTexto}>
+                    «La tubería del lavadero gotea y ya se hinchó el mueble.»
+                  </p>
+
+                  <div className={estilos.muestraDato}>
+                    <span>Responde en</span>
+                    <span>3:42</span>
+                  </div>
+                  <div className={estilos.muestraBarra}>
+                    <span className={estilos.muestraBarraRelleno} />
+                  </div>
+
+                  <div className={estilos.muestraDato}>
+                    <span>Recibes</span>
+                    <span className={estilos.muestraMonto}>S/ 102.00</span>
+                  </div>
+                </div>
+
+                <p className={estilos.muestraPie}>Así se ve en tu teléfono</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            Cierre
+           ================================================================== */}
+        <section className={estilos.cierre}>
+          <div className="container">
+            <MarcaYasta tamano={44} conTexto={false} className={estilos.marcaPortada} />
+
+            <h2 className={estilos.cierreTitulo}>¿Empezamos?</h2>
+
+            <div className={estilos.cierreAcciones}>
+              <Link href="/auth/registro" className={estilos.botonSolido}>
+                Pedir un técnico
+              </Link>
+              <Link href="/auth/registro?role=technician" className={estilos.botonContorno}>
                 Soy técnico
-              </a>
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Stats */}
-      <section className={styles.stats} id="stats">
-        <div className={`container ${styles.statsGrid}`}>
-          {STATS.map((stat) => (
-            <div key={stat.label} className={styles.statCard}>
-              <span className={styles.statValue}>{stat.value}</span>
-              <span className={styles.statLabel}>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <footer className={estilos.pie}>
+        <div className={`container ${estilos.pieInterior}`}>
+          <Link href="/" className={estilos.marcaPie} aria-label="Yasta, inicio">
+            <MarcaYasta tamano={24} />
+          </Link>
 
-      {/* Servicios */}
-      <section className={styles.services} id="servicios">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <span className="badge badge-primary">Servicios</span>
-            <h2>Todos los rubros que necesitas</h2>
-            <p className={styles.sectionSubtitle}>
-              Técnicos especializados en cada área, listos para ir a tu
-              domicilio.
-            </p>
-          </div>
-          <div className={styles.servicesGrid}>
-            {TRADES.map((trade, i) => (
-              <div
-                key={trade.name}
-                className={`card ${styles.serviceCard}`}
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <span className={styles.serviceIcon}>{trade.icon}</span>
-                <h3>{trade.name}</h3>
-                <p>{trade.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <nav className={estilos.pieEnlaces} aria-label="Enlaces del pie">
+            <a href="#clientes">Clientes</a>
+            <a href="#tecnicos">Técnicos</a>
+            <Link href="/auth/login">Entrar</Link>
+          </nav>
 
-      {/* Cómo funciona */}
-      <section className={styles.howItWorks} id="como-funciona">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <span className="badge badge-primary">Proceso</span>
-            <h2>Así de fácil funciona</h2>
-          </div>
-          <div className={styles.stepsGrid}>
-            {STEPS.map((step) => (
-              <div key={step.number} className={styles.stepCard}>
-                <span className={styles.stepNumber}>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Final */}
-      <section className={styles.ctaSection} id="cta-final">
-        <div className={`container ${styles.ctaContent}`}>
-          <h2>
-            ¿Listo para resolver <span className="gradient-text">tu problema</span>?
-          </h2>
-          <p>
-            Regístrate gratis y conecta con el técnico ideal en minutos.
-          </p>
-          <div className={styles.ctaButtons}>
-            <a
-              href="/auth/registro"
-              className="btn btn-primary btn-lg"
-              id="cta-final-register"
-            >
-              Empezar ahora — es gratis
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className={styles.footer} id="footer">
-        <div className={`container ${styles.footerInner}`}>
-          <div className={styles.footerBrand}>
-            <span className={styles.logo}>
-              <span className={styles.logoIcon}>⚡</span>
-              Yasta
-            </span>
-            <p>Marketplace de técnicos a domicilio en Piura.</p>
-          </div>
-          <div className={styles.footerLinks}>
-            <a href="#">Términos y condiciones</a>
-            <a href="#">Privacidad</a>
-            <a href="#">Contacto</a>
-          </div>
-          <p className={styles.footerCopy}>
-            © 2026 Yasta. Todos los derechos reservados.
+          <p className={estilos.pieFolio}>
+            Yasta · Técnicos a domicilio · Piura, Perú · 2026
           </p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

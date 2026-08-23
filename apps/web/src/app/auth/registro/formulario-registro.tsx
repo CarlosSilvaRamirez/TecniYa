@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { registrarse, type EstadoFormulario } from "../actions";
+import { CampoPassword } from "../campo-password";
 import estilos from "../auth.module.css";
 
 const ESTADO_INICIAL: EstadoFormulario = {};
@@ -23,6 +24,7 @@ const ROLES = [
 
 export function FormularioRegistro({ rolInicial }: { rolInicial: "client" | "technician" }) {
   const [estado, accion, enviando] = useActionState(registrarse, ESTADO_INICIAL);
+  const [rol, setRol] = useState<string>(rolInicial);
 
   return (
     <form action={accion} className={estilos.formulario} noValidate>
@@ -32,34 +34,35 @@ export function FormularioRegistro({ rolInicial }: { rolInicial: "client" | "tec
         </p>
       ) : null}
 
-      <div className={estilos.campo}>
-        <span className={estilos.etiqueta}>¿Cómo vas a usar Yasta?</span>
-        <div className={estilos.selectorRol}>
-          {ROLES.map((rol) => (
-            <label key={rol.valor} className={estilos.opcionRol}>
+      <div className="campo">
+        <span className="etiqueta">¿Cómo vas a usar Yasta?</span>
+        <div className="opciones opciones-2" role="radiogroup" aria-label="Tipo de cuenta">
+          {ROLES.map((opcion) => (
+            <label key={opcion.valor} className="opcion">
               <input
                 type="radio"
                 name="role"
-                value={rol.valor}
-                defaultChecked={rol.valor === rolInicial}
+                value={opcion.valor}
+                checked={rol === opcion.valor}
+                onChange={() => setRol(opcion.valor)}
                 disabled={enviando}
               />
-              <span className={estilos.opcionRolCuerpo}>
-                <span className={estilos.opcionRolIcono}>{rol.icono}</span>
-                <span className={estilos.opcionRolTitulo}>{rol.titulo}</span>
-                <span className={estilos.opcionRolDesc}>{rol.desc}</span>
+              <span className="opcion-cuerpo">
+                <span className="opcion-icono" aria-hidden="true">{opcion.icono}</span>
+                <span className="opcion-titulo">{opcion.titulo}</span>
+                <span className="opcion-desc">{opcion.desc}</span>
               </span>
             </label>
           ))}
         </div>
       </div>
 
-      <div className={estilos.campo}>
-        <label className={estilos.etiqueta} htmlFor="register-name">
+      <div className="campo">
+        <label className="etiqueta" htmlFor="register-name">
           Nombre completo
         </label>
         <input
-          className={estilos.entrada}
+          className="entrada"
           type="text"
           id="register-name"
           name="full_name"
@@ -70,12 +73,12 @@ export function FormularioRegistro({ rolInicial }: { rolInicial: "client" | "tec
         />
       </div>
 
-      <div className={estilos.campo}>
-        <label className={estilos.etiqueta} htmlFor="register-phone">
+      <div className="campo">
+        <label className="etiqueta" htmlFor="register-phone">
           Número de celular
         </label>
         <input
-          className={estilos.entrada}
+          className="entrada"
           type="tel"
           id="register-phone"
           name="phone"
@@ -86,50 +89,54 @@ export function FormularioRegistro({ rolInicial }: { rolInicial: "client" | "tec
           required
           disabled={enviando}
         />
-        <span className={estilos.pista}>9 dígitos. Lo usamos para coordinar el servicio.</span>
+        <span className="pista">9 dígitos. Lo usamos para coordinar el servicio.</span>
       </div>
 
-      <div className={estilos.campo}>
-        <label className={estilos.etiqueta} htmlFor="register-email">
+      <div className="campo">
+        <label className="etiqueta" htmlFor="register-email">
           Correo electrónico
         </label>
         <input
-          className={estilos.entrada}
+          className="entrada"
           type="email"
           id="register-email"
           name="email"
           autoComplete="email"
+          inputMode="email"
           placeholder="tucorreo@ejemplo.com"
           required
           disabled={enviando}
         />
       </div>
 
-      <div className={estilos.campo}>
-        <label className={estilos.etiqueta} htmlFor="register-password">
+      <div className="campo">
+        <label className="etiqueta" htmlFor="register-password">
           Contraseña
         </label>
-        <input
-          className={estilos.entrada}
-          type="password"
+        <CampoPassword
           id="register-password"
           name="password"
           autoComplete="new-password"
           placeholder="Mínimo 8 caracteres"
           minLength={8}
-          required
           disabled={enviando}
         />
       </div>
 
       <button
         type="submit"
-        className={`btn btn-primary ${estilos.enviar}`}
+        className={`btn btn-primary btn-lg btn-bloque ${estilos.enviar}`}
         id="register-submit"
+        data-cargando={enviando ? "true" : undefined}
         disabled={enviando}
       >
-        {enviando ? "Creando tu cuenta…" : "Registrarme"}
+        {rol === "technician" ? "Crear cuenta de técnico" : "Crear mi cuenta"}
       </button>
+
+      <p className={estilos.legal}>
+        Al registrarte aceptas los términos de servicio de Yasta y el tratamiento de tus datos
+        para conectar clientes con técnicos.
+      </p>
     </form>
   );
 }

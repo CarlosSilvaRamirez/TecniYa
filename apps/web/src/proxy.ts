@@ -9,9 +9,15 @@ import { NextResponse, type NextRequest } from "next/server";
 const RUTAS_PRIVADAS = [
   "/solicitar",
   "/mis-servicios",
+  "/solicitudes",
   "/ofertas",
   "/mis-trabajos",
+  "/onboarding",
+  "/ganancias",
   "/verificar",
+  "/panel",
+  "/cuenta",
+  "/notificaciones",
 ];
 
 export async function proxy(request: NextRequest) {

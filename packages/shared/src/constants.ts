@@ -16,7 +16,13 @@ export const RADIUS_INCREMENT_METERS = 5000;
 export const MAX_SEARCH_RADIUS_METERS = 20000;
 
 /** Tiempo que tiene un técnico para responder una oferta, en segundos. */
-export const OFFER_TTL_SECONDS = 120;
+export const OFFER_TTL_SECONDS = 300;
+
+/** Técnicos como máximo a los que se ofrece una solicitud en cada ronda. */
+export const MAX_TECNICOS_POR_RONDA = 12;
+
+/** Tope de precio que un técnico puede proponer, en soles. */
+export const PRECIO_MAXIMO = 5000;
 
 /** Horas tras finalizar el trabajo antes de la auto-confirmación del cliente. */
 export const AUTO_CONFIRM_HOURS = 24;
@@ -49,6 +55,44 @@ export const TECH_STATUS_LABELS = {
   rejected: "Rechazado",
   suspended: "Suspendido",
 } as const;
+
+/** Urgencias que puede declarar el cliente al pedir el servicio. */
+export const URGENCIAS = [
+  { valor: "urgente", etiqueta: "Es urgente", detalle: "Lo necesito hoy mismo", icono: "🔥" },
+  { valor: "normal", etiqueta: "Cuanto antes", detalle: "En uno o dos días", icono: "⏱️" },
+  { valor: "flexible", etiqueta: "Sin apuro", detalle: "Puedo coordinar fecha", icono: "🗓️" },
+] as const;
+
+/**
+ * Copys del centro de notificaciones. La clave es `notifications.type`, tal como
+ * la escribe la función `notificar()` de la migración 00003.
+ */
+export const NOTIFICACION_COPYS: Record<string, { icono: string; titulo: string }> = {
+  oferta_recibida: { icono: "📡", titulo: "Nueva solicitud cerca de ti" },
+  oferta_aceptada: { icono: "🤝", titulo: "Un técnico aceptó tu solicitud" },
+  pago_recibido: { icono: "💳", titulo: "Pago confirmado" },
+  tecnico_en_camino: { icono: "🚗", titulo: "Tu técnico va en camino" },
+  tecnico_llego: { icono: "🛠️", titulo: "Tu técnico llegó" },
+  trabajo_terminado: { icono: "✅", titulo: "El trabajo está terminado" },
+  trabajo_confirmado: { icono: "🌟", titulo: "El cliente confirmó el trabajo" },
+  auto_confirmado: { icono: "⏳", titulo: "Confirmamos el servicio automáticamente" },
+  solicitud_expirada: { icono: "😔", titulo: "No encontramos técnico disponible" },
+  solicitud_cancelada: { icono: "🚫", titulo: "El cliente canceló la solicitud" },
+  tecnico_aprobado: { icono: "🎉", titulo: "¡Tu cuenta fue aprobada!" },
+  tecnico_rechazado: { icono: "⚠️", titulo: "Tu verificación no fue aprobada" },
+  liquidacion_generada: { icono: "🧾", titulo: "Tienes una liquidación lista" },
+  liquidacion_pagada: { icono: "💰", titulo: "Te transferimos tu liquidación" },
+};
+
+/** Estados en los que la solicitud sigue "viva" para el cliente. */
+export const ESTADOS_ACTIVOS = [
+  "submitted",
+  "matching",
+  "accepted",
+  "en_route",
+  "in_progress",
+  "completed",
+] as const;
 
 /** Calcula la comisión y el monto que le corresponde al técnico. */
 export function splitAmount(agreedPrice: number) {

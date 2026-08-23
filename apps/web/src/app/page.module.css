@@ -1,364 +1,558 @@
-/* ===========================
-   Landing Page Styles
-   =========================== */
+/* ============================================================================
+   Portada de Yasta.
 
-/* --- Header --- */
-.header {
-  position: fixed;
+   Estructura: tres tonos y dos puertas.
+
+     NARANJA  → la promesa. Un solo golpe: «Se malogró. Yasta.»
+     PAPEL    → apartado del cliente.
+     TINTA    → apartado del técnico.
+
+   El mercado tiene dos lados y la portada no los mezcla: cada uno tiene su
+   propio bloque, su propio fondo y su propio botón. El color dice a quién le
+   está hablando la página antes de que se lea una sola palabra.
+
+   Todo lo llamativo se gasta en la escala tipográfica y en el naranja a página
+   completa. Por eso el resto no lleva tarjetas, sombras ni iconos: solo tipo,
+   filetes y aire.
+   ========================================================================== */
+
+.pagina {
+  --naranja: #ff5c00;
+  --tinta: #191c24;
+  --sobre-tinta: #f2f3f6;
+  --sobre-naranja: #14100c;
+
+  /* El naranja de marca no llega a 4.5:1 sobre papel, así que el texto chico
+     usa una variante quemada. Sobre fondo oscuro pasa lo contrario: hay que
+     aclararlo. Los rellenos y la tipografía grande sí usan el naranja puro. */
+  --naranja-texto: #c2410c;
+}
+
+:global([data-theme='dark']) .pagina {
+  --naranja-texto: #ff8a3d;
+}
+
+/* ---------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------*/
+
+.cabecera {
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
-  height: var(--header-height);
-  background: var(--color-bg-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--color-border);
+  z-index: 20;
 }
 
-.headerInner {
+.cabeceraInterior {
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.03em;
-}
-
-.logo:hover {
-  color: var(--color-text);
-}
-
-.logoIcon {
-  font-size: 1.6rem;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
-}
-
-.nav a {
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: color var(--transition-fast);
-}
-
-.nav a:hover {
-  color: var(--color-text);
-}
-
-/* --- Hero --- */
-.hero {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  padding-top: var(--header-height);
-  overflow: hidden;
-}
-
-.heroBgOrbs {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.orbPrimary {
-  position: absolute;
-  top: 10%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, transparent 70%);
-  animation: float 8s ease-in-out infinite;
-}
-
-.orbAccent {
-  position: absolute;
-  bottom: -5%;
-  left: -10%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
-  animation: float 10s ease-in-out infinite reverse;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
-}
-
-.heroText {
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.heroSubtitle {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-  max-width: 540px;
-}
-
-.heroCtas {
-  display: flex;
   gap: var(--space-md);
-  flex-wrap: wrap;
-  margin-top: var(--space-sm);
 }
 
-/* --- Stats --- */
-.stats {
-  padding: var(--space-3xl) 0;
-  border-bottom: 1px solid var(--color-border);
+/* Sobre el naranja la marca va en tinta: el símbolo también, o desaparecería. */
+.marcaPortada {
+  --marca-simbolo: var(--sobre-naranja);
+  color: var(--sobre-naranja);
 }
 
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-lg);
+.cabeceraAcciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.statCard {
-  text-align: center;
-  padding: var(--space-lg);
-}
-
-.statValue {
-  display: block;
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  letter-spacing: -0.02em;
-}
-
-.statLabel {
-  display: block;
-  margin-top: var(--space-xs);
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.1rem;
+  background: var(--sobre-naranja);
+  color: #fff;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  font-weight: 650;
+  transition: transform var(--t-fast), opacity var(--t-fast);
 }
 
-/* --- Services --- */
-.services {
-  padding: var(--space-3xl) 0;
+.entrar:hover { color: #fff; opacity: 0.88; transform: translateY(-1px); }
+
+/* ---------------------------------------------------------------------------
+   Promesa
+   -------------------------------------------------------------------------*/
+
+.promesa {
+  position: relative; /* ancla de la cabecera absoluta */
+  background: var(--naranja);
+  color: var(--sobre-naranja);
+  padding: calc(72px + clamp(2.5rem, 9vw, 6rem)) 0 clamp(2.5rem, 8vw, 5rem);
 }
 
-.sectionHeader {
-  text-align: center;
-  margin-bottom: var(--space-3xl);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
+.promesaInterior {
+  max-width: 900px;
+  margin-inline: auto;
 }
 
-.sectionSubtitle {
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
-  max-width: 500px;
-}
-
-.servicesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
-}
-
-.serviceCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  animation: fadeInUp 0.7s var(--transition-bounce) forwards;
-  opacity: 0;
-}
-
-.serviceCard h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.serviceCard p {
-  color: var(--color-text-secondary);
-  font-size: 0.95rem;
-}
-
-.serviceIcon {
-  font-size: 2.5rem;
-  margin-bottom: var(--space-sm);
-}
-
-/* --- How It Works --- */
-.howItWorks {
-  padding: var(--space-3xl) 0;
-  background: linear-gradient(180deg, transparent, rgba(255, 107, 0, 0.04), transparent);
-}
-
-.stepsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
-}
-
-.stepCard {
-  position: relative;
-  padding: var(--space-xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.stepNumber {
-  font-size: 3.5rem;
+.titular {
+  font-family: var(--font-rotulo);
   font-weight: 900;
-  background: linear-gradient(135deg, var(--color-primary), rgba(255, 107, 0, 0.4));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  margin-bottom: var(--space-sm);
+  font-size: clamp(2.75rem, 11.5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
-.stepCard h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
+/* El sello es el remate de la frase: «Se malogró.» y encima cae «Yasta». */
+.sello {
+  display: inline-block;
+  margin-top: 0.15em;
+  padding: 0.06em 0.28em 0.1em;
+  border: 0.075em solid currentColor;
+  border-radius: 0.1em;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  position: relative;
+  animation: sellar 0.6s cubic-bezier(0.2, 1.55, 0.4, 1) 0.3s both;
 }
 
-.stepCard p {
-  color: var(--color-text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
+/* El segundo filete es lo que lo hace leer como sello y no como recuadro. */
+.sello::before {
+  content: '';
+  position: absolute;
+  inset: 0.06em;
+  border: 0.018em solid currentColor;
+  border-radius: 0.06em;
+  opacity: 0.6;
 }
 
-/* --- CTA Section --- */
-.ctaSection {
-  padding: var(--space-3xl) 0;
+@keyframes sellar {
+  from { opacity: 0; transform: rotate(-11deg) scale(1.5); }
+  to   { opacity: 1; transform: rotate(-3deg) scale(1); }
 }
 
-.ctaContent {
-  text-align: center;
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-3xl) var(--space-2xl);
-  backdrop-filter: blur(16px);
+.bajada {
+  max-width: 34ch;
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--sobre-naranja) 82%, transparent);
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------------------
+   Las dos puertas
+   -------------------------------------------------------------------------*/
+
+.puertas {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 1fr;
+  margin-top: clamp(2.25rem, 6vw, 3.5rem);
+  background: var(--sobre-naranja);
+  border: 1px solid var(--sobre-naranja);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .puertas { grid-template-columns: 1fr 1fr; }
+}
+
+.puerta {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-lg);
+  gap: 0.35rem;
+  padding: clamp(1.25rem, 3.5vw, 1.85rem);
+  transition: background var(--t-base), color var(--t-base);
 }
 
-.ctaContent p {
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
-  max-width: 480px;
+/* Cada puerta se pinta del color de su apartado: es el mapa de la página. */
+.puertaCliente { background: #fff; color: var(--sobre-naranja); }
+.puertaTecnico { background: var(--tinta); color: var(--sobre-tinta); }
+
+/* Se fija el color en :hover para que el estilo global de <a> no lo reescriba. */
+.puertaCliente:hover { background: #fff; color: var(--sobre-naranja); }
+.puertaTecnico:hover { background: var(--tinta); color: var(--sobre-tinta); }
+
+.puertaCliente:hover .puertaTitulo { color: #c2410c; }
+.puertaTecnico:hover .puertaTitulo { color: var(--naranja); }
+
+.puertaClave {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.55;
 }
 
-.ctaButtons {
-  margin-top: var(--space-sm);
+.puertaTitulo {
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  transition: color var(--t-fast);
 }
 
-/* --- Footer --- */
-.footer {
-  margin-top: auto;
-  padding: var(--space-2xl) 0;
-  border-top: 1px solid var(--color-border);
+.puertaPie {
+  margin-top: 0.2rem;
+  font-size: var(--text-sm);
+  opacity: 0.7;
 }
 
-.footerInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-lg);
-  text-align: center;
+/* ---------------------------------------------------------------------------
+   Apartados
+   -------------------------------------------------------------------------*/
+
+.apartado {
+  padding: clamp(3rem, 9vw, 6rem) 0;
+  border-top: 6px solid var(--naranja);
 }
 
-.footerBrand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.footerBrand p {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-}
-
-.footerLinks {
-  display: flex;
-  gap: var(--space-xl);
-}
-
-.footerLinks a {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-}
-
-.footerLinks a:hover {
+.apartadoCliente {
+  background: var(--color-bg);
   color: var(--color-text);
 }
 
-.footerCopy {
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
+/* La tinta es fija en los dos temas: es la identidad del lado técnico. */
+.apartadoTecnico {
+  background: var(--tinta);
+  color: var(--sobre-tinta);
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .nav a:not(:last-child) {
-    display: none;
-  }
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
 
-  .hero {
-    min-height: 80vh;
-  }
+/* El bloque de tinta es fijo en los dos temas, así que ahí el naranja puro
+   siempre contrasta de sobra. */
+.apartadoTecnico .rotulo,
+.apartadoTecnico .argumentoClave { color: var(--naranja); }
 
-  .heroText h1 {
-    font-size: 2rem;
-  }
+.titulo {
+  margin-top: var(--space-sm);
+  max-width: 16ch;
+  font-family: var(--font-rotulo);
+  font-weight: 900;
+  font-size: clamp(2rem, 6.5vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
 
-  .heroSubtitle {
-    font-size: 1rem;
-  }
+.apartadoTecnico .titulo { color: #fff; }
 
-  .heroCtas {
-    flex-direction: column;
-  }
+.entradilla {
+  max-width: 46ch;
+  margin-top: var(--space-md);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: var(--color-text-secondary);
+}
 
-  .heroCtas .btn {
-    width: 100%;
-  }
+.apartadoTecnico .entradilla { color: color-mix(in srgb, var(--sobre-tinta) 72%, transparent); }
 
-  .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* --- Argumentos: tipo y filetes, sin tarjetas --- */
 
-  .servicesGrid {
-    grid-template-columns: 1fr;
-  }
+.argumentos {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr;
+  margin-top: clamp(2rem, 6vw, 3.25rem);
+}
 
-  .stepsGrid {
-    grid-template-columns: 1fr;
+@media (min-width: 820px) {
+  .argumentos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 clamp(1.5rem, 4vw, 3rem);
   }
+}
 
-  .footerLinks {
-    flex-direction: column;
-    gap: var(--space-md);
-  }
+.argumento {
+  padding: var(--space-lg) 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.argumentoClave {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.argumentoTitulo {
+  margin-top: 0.5rem;
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.argumentoTexto {
+  margin-top: 0.4rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* --- Llamada al final de cada apartado --- */
+
+.remate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: var(--space-lg);
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.remateNota {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+}
+
+/* Naranja de relleno con texto tinta: blanco sobre naranja no llega a 4.5:1,
+   y además la tinta es el mismo par que usa la promesa. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem 2rem;
+  background: var(--naranja);
+  color: var(--sobre-naranja);
+  border-radius: var(--radius-full);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--naranja) 38%, transparent);
+  transition: transform var(--t-fast), box-shadow var(--t-base);
+}
+
+.boton:hover {
+  color: var(--sobre-naranja);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--naranja) 45%, transparent);
+}
+
+/* --- Muestra de la oferta que ve el técnico --- */
+
+.tecnicoRejilla {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 940px) {
+  .tecnicoRejilla { grid-template-columns: 1.15fr 0.85fr; }
+}
+
+.muestra {
+  padding: var(--space-lg);
+  background: #22262f;
+  border-left: 3px solid var(--naranja);
+  border-radius: 3px;
+}
+
+.muestraCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.muestraRubro { color: var(--naranja); }
+.muestraUrgencia { color: #fbbf24; }
+
+.muestraTexto {
+  margin-top: var(--space-md);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #eceef2;
+}
+
+.muestraDato {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.muestraMonto {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #34d399;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestraBarra {
+  height: 4px;
+  margin-top: 0.6rem;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.muestraBarraRelleno {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: var(--naranja);
+}
+
+.muestraPie {
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Cierre
+   -------------------------------------------------------------------------*/
+
+.cierre {
+  padding: clamp(3.5rem, 10vw, 6.5rem) 0;
+  background: var(--naranja);
+  color: var(--sobre-naranja);
+  text-align: center;
+}
+
+.cierreTitulo {
+  margin-top: var(--space-lg);
+  font-family: var(--font-rotulo);
+  font-weight: 900;
+  font-size: clamp(2rem, 7vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.cierreAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.botonSolido {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--sobre-naranja);
+  color: #fff;
+  border-radius: var(--radius-full);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform var(--t-fast), opacity var(--t-fast);
+}
+
+.botonSolido:hover { color: #fff; opacity: 0.88; transform: translateY(-2px); }
+
+.botonContorno {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  border: 2px solid var(--sobre-naranja);
+  color: var(--sobre-naranja);
+  border-radius: var(--radius-full);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform var(--t-fast), background var(--t-fast);
+}
+
+.botonContorno:hover {
+  color: var(--sobre-naranja);
+  background: color-mix(in srgb, var(--sobre-naranja) 10%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------------------
+   Pie
+   -------------------------------------------------------------------------*/
+
+.pie {
+  padding: var(--space-xl) 0;
+  background: var(--tinta);
+  color: color-mix(in srgb, var(--sobre-tinta) 60%, transparent);
+}
+
+.pieInterior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.marcaPie {
+  --marca-simbolo: var(--naranja);
+  color: var(--sobre-tinta);
+}
+
+.pieEnlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pieEnlaces a { color: inherit; }
+.pieEnlaces a:hover { color: var(--naranja); }
+
+.pieFolio {
+  width: 100%;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------------------------------------------------------------------------
+   Movimiento
+   -------------------------------------------------------------------------*/
+
+@media (prefers-reduced-motion: reduce) {
+  .sello { animation: none; }
 }

@@ -1,0 +1,25 @@
+/* Logotipo: símbolo + palabra.
+   El símbolo lleva el acento; la palabra hereda el color del contexto, así el
+   mismo componente funciona sobre papel, sobre tinta y sobre naranja. */
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38em;
+  color: inherit;
+  line-height: 1;
+}
+
+.simbolo {
+  color: var(--marca-simbolo, var(--color-primary));
+  flex-shrink: 0;
+  /* Ópticamente el rayo pesa arriba; baja un pelo para alinear con la palabra. */
+  transform: translateY(0.5px);
+}
+
+.palabra {
+  font-family: var(--font-rotulo);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  color: currentColor;
+}

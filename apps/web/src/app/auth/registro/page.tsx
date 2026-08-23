@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { MarcaYasta } from "@/components/marca-yasta";
 import { obtenerSesion, RUTA_POR_ROL } from "@/lib/auth";
 import { FormularioRegistro } from "./formulario-registro";
 import estilos from "../auth.module.css";
 
-export const metadata = { title: "Crea tu cuenta | Yasta" };
+export const metadata = { title: "Crea tu cuenta" };
 
 export default async function RegistroPage({
   searchParams,
@@ -15,23 +17,31 @@ export default async function RegistroPage({
   const sesion = await obtenerSesion();
   if (sesion) redirect(RUTA_POR_ROL[sesion.role]);
 
+  const esTecnico = role === "technician";
+
   return (
-    <main className={estilos.pantalla}>
+    <main className={estilos.pantalla} id="contenido">
       <div className={estilos.tarjeta}>
-        <a href="/" className={`${estilos.volver} animate-fade-in`}>
-          ← Volver al inicio
-        </a>
+        <Link href="/" className={estilos.volver}>← Volver al inicio</Link>
 
-        <div className="card animate-scale-up">
-          <h1 className={`${estilos.titulo} animate-fade-in-up delay-100`}>Crea tu cuenta</h1>
-          <p className={`${estilos.subtitulo} animate-fade-in-up delay-200`}>Únete a Yasta en segundos.</p>
+        <div className="tarjeta anim-escalar">
+          <Link href="/" className={estilos.marca} aria-label="Yasta, inicio">
+            <MarcaYasta tamano={26} />
+          </Link>
 
-          <div className="animate-fade-in-up delay-300">
-            <FormularioRegistro rolInicial={role === "technician" ? "technician" : "client"} />
-          </div>
+          <h1 className={estilos.titulo}>
+            {esTecnico ? "Empieza a recibir trabajos" : "Crea tu cuenta"}
+          </h1>
+          <p className={estilos.subtitulo}>
+            {esTecnico
+              ? "Verificamos tu identidad y te conectamos con clientes de tu zona."
+              : "Únete a Yasta en menos de un minuto."}
+          </p>
 
-          <p className={`${estilos.pie} animate-fade-in-up delay-400`}>
-            ¿Ya tienes cuenta? <a href="/auth/login">Inicia sesión</a>
+          <FormularioRegistro rolInicial={esTecnico ? "technician" : "client"} />
+
+          <p className={estilos.pie}>
+            ¿Ya tienes cuenta? <Link href="/auth/login">Inicia sesión</Link>
           </p>
         </div>
       </div>

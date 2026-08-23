@@ -1,7 +1,7 @@
 ---
 tipo: moc
 estado: activo
-actualizado: 2026-08-03
+actualizado: 2026-08-10
 tags: [inicio, moc]
 ---
 # MOC Yasta - Inicio
@@ -29,7 +29,9 @@ Bienvenido a la bóveda de documentación de **Yasta**.
 - [[ADR-003-Pagos-payout-manual]]
 - [[ADR-004-Notificaciones-push]]
 - [[ADR-005-IA-minima]]
+- [[ADR-006-Logica-en-Postgres]]
 
 ## Bitácora
 - [[2026-08-01]] - Planificación inicial.
 - [[2026-08-03]] - Cimientos: trigger de perfiles, RLS completo, seed y monorepo.
+- [[2026-08-10]] - Motor operativo (matching, pagos, liquidaciones) y rediseño completo.

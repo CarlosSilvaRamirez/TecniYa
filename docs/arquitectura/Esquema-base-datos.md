@@ -1,14 +1,37 @@
 ---
 tipo: arquitectura
 estado: activo
-actualizado: 2026-08-03
+actualizado: 2026-08-10
 tags: [db, esquema, rls]
 ---
 # Esquema de Base de Datos
 
 Yasta usa Postgres con PostGIS en Supabase.
-Migraciones: `supabase/migrations/00001_initial_schema.sql` y `00002_auth_rls_and_fixes.sql`.
+
+Migraciones:
+- `00001_initial_schema.sql` — tablas, tipos y PostGIS.
+- `00002_auth_rls_and_fixes.sql` — perfiles automáticos, anti-escalada y RLS.
+- `00003_motor_operativo.sql` — funciones de negocio, columnas nuevas y Realtime
+  (detalle en [[Automatizaciones]] y [[ADR-006-Logica-en-Postgres]]).
+- `00004_storage.sql` — buckets privados `verificacion` y `trabajos`.
+
 Datos iniciales: `supabase/seed.sql`.
+
+## Columnas añadidas en 00003
+
+| Tabla | Columnas |
+|---|---|
+| `technicians` | `bio`, `dni`, `dni_hash` (único), `years_experience`, `is_available`, `onboarding_done`, `rejection_reason` |
+| `request_offers` | `proposed_price`, `responded_at` |
+| `service_requests` | `cancel_reason`, `matching_round` |
+| `payments` | `payout_id` → `payouts(id)` |
+| `payouts` | `period_start`, `period_end`, `jobs_count` |
+| `notifications` | `read_at` |
+
+`dni` se guarda en claro porque la verificación es manual y el revisor tiene que
+contrastarlo con la foto del documento; la tabla solo la leen el propio técnico
+y los administradores. `dni_hash` (SHA-256) impide registrar dos veces el mismo
+documento.
 
 ## Decisiones Principales
 - **PostGIS**: Necesario para el matching geográfico de técnicos (`geography(Point,4326)` y `ST_DWithin`). En Supabase la extensión vive en el esquema `extensions`, por eso los tipos se declaran como `extensions.geography(Point,4326)`.

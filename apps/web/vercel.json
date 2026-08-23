@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/expirar-ofertas",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/auto-confirmar",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/liquidaciones",
+      "schedule": "0 10 * * 1"
+    }
+  ]
+}

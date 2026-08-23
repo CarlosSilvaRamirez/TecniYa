@@ -215,6 +215,7 @@ export type Database = {
           error_message: string | null
           id: string
           payload: Json
+          read_at: string | null
           recipient_id: string
           sent_at: string | null
           status: Database["public"]["Enums"]["notification_status"]
@@ -226,6 +227,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           payload?: Json
+          read_at?: string | null
           recipient_id: string
           sent_at?: string | null
           status?: Database["public"]["Enums"]["notification_status"]
@@ -237,6 +239,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           payload?: Json
+          read_at?: string | null
           recipient_id?: string
           sent_at?: string | null
           status?: Database["public"]["Enums"]["notification_status"]
@@ -261,6 +264,7 @@ export type Database = {
           mp_payment_id: string | null
           mp_preference_id: string | null
           payment_method: string | null
+          payout_id: string | null
           platform_fee: number
           status: Database["public"]["Enums"]["payment_status"]
           technician_amount: number
@@ -274,6 +278,7 @@ export type Database = {
           mp_payment_id?: string | null
           mp_preference_id?: string | null
           payment_method?: string | null
+          payout_id?: string | null
           platform_fee: number
           status?: Database["public"]["Enums"]["payment_status"]
           technician_amount: number
@@ -287,6 +292,7 @@ export type Database = {
           mp_payment_id?: string | null
           mp_preference_id?: string | null
           payment_method?: string | null
+          payout_id?: string | null
           platform_fee?: number
           status?: Database["public"]["Enums"]["payment_status"]
           technician_amount?: number
@@ -300,6 +306,13 @@ export type Database = {
             referencedRelation: "jobs"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "payments_payout_id_fkey"
+            columns: ["payout_id"]
+            isOneToOne: false
+            referencedRelation: "payouts"
+            referencedColumns: ["id"]
+          },
         ]
       }
       payouts: {
@@ -308,6 +321,9 @@ export type Database = {
           amount: number
           created_at: string
           id: string
+          jobs_count: number
+          period_end: string | null
+          period_start: string | null
           status: Database["public"]["Enums"]["payout_status"]
           technician_id: string
           updated_at: string
@@ -318,6 +334,9 @@ export type Database = {
           amount: number
           created_at?: string
           id?: string
+          jobs_count?: number
+          period_end?: string | null
+          period_start?: string | null
           status?: Database["public"]["Enums"]["payout_status"]
           technician_id: string
           updated_at?: string
@@ -328,6 +347,9 @@ export type Database = {
           amount?: number
           created_at?: string
           id?: string
+          jobs_count?: number
+          period_end?: string | null
+          period_start?: string | null
           status?: Database["public"]["Enums"]["payout_status"]
           technician_id?: string
           updated_at?: string
@@ -447,7 +469,9 @@ export type Database = {
           created_at: string
           expires_at: string
           id: string
+          proposed_price: number | null
           request_id: string
+          responded_at: string | null
           round_number: number
           status: Database["public"]["Enums"]["offer_status"]
           technician_id: string
@@ -457,7 +481,9 @@ export type Database = {
           created_at?: string
           expires_at: string
           id?: string
+          proposed_price?: number | null
           request_id: string
+          responded_at?: string | null
           round_number?: number
           status?: Database["public"]["Enums"]["offer_status"]
           technician_id: string
@@ -467,7 +493,9 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          proposed_price?: number | null
           request_id?: string
+          responded_at?: string | null
           round_number?: number
           status?: Database["public"]["Enums"]["offer_status"]
           technician_id?: string
@@ -501,6 +529,7 @@ export type Database = {
         Row: {
           address: string
           ai_classified: boolean
+          cancel_reason: string | null
           client_id: string
           created_at: string
           current_search_radius_meters: number
@@ -509,6 +538,7 @@ export type Database = {
           estimated_price_min: number | null
           id: string
           location: unknown
+          matching_round: number
           photos: string[] | null
           status: Database["public"]["Enums"]["request_status"]
           trade_id: string
@@ -518,6 +548,7 @@ export type Database = {
         Insert: {
           address: string
           ai_classified?: boolean
+          cancel_reason?: string | null
           client_id: string
           created_at?: string
           current_search_radius_meters?: number
@@ -526,6 +557,7 @@ export type Database = {
           estimated_price_min?: number | null
           id?: string
           location: unknown
+          matching_round?: number
           photos?: string[] | null
           status?: Database["public"]["Enums"]["request_status"]
           trade_id: string
@@ -535,6 +567,7 @@ export type Database = {
         Update: {
           address?: string
           ai_classified?: boolean
+          cancel_reason?: string | null
           client_id?: string
           created_at?: string
           current_search_radius_meters?: number
@@ -543,6 +576,7 @@ export type Database = {
           estimated_price_min?: number | null
           id?: string
           location?: unknown
+          matching_round?: number
           photos?: string[] | null
           status?: Database["public"]["Enums"]["request_status"]
           trade_id?: string
@@ -699,54 +733,75 @@ export type Database = {
       technicians: {
         Row: {
           base_location: unknown
+          bio: string | null
           coverage_radius_meters: number
           created_at: string
+          dni: string | null
           dni_encrypted: string | null
+          dni_hash: string | null
           dni_photo_url: string | null
           id: string
+          is_available: boolean
           is_new: boolean
           jobs_completed: number
+          onboarding_done: boolean
           payout_phone: string | null
           rating_avg: number
           rating_count: number
+          rejection_reason: string | null
           selfie_url: string | null
           status: Database["public"]["Enums"]["tech_status"]
           updated_at: string
           weighted_rating: number
+          years_experience: number
         }
         Insert: {
           base_location?: unknown
+          bio?: string | null
           coverage_radius_meters?: number
           created_at?: string
+          dni?: string | null
           dni_encrypted?: string | null
+          dni_hash?: string | null
           dni_photo_url?: string | null
           id: string
+          is_available?: boolean
           is_new?: boolean
           jobs_completed?: number
+          onboarding_done?: boolean
           payout_phone?: string | null
           rating_avg?: number
           rating_count?: number
+          rejection_reason?: string | null
           selfie_url?: string | null
           status?: Database["public"]["Enums"]["tech_status"]
           updated_at?: string
           weighted_rating?: number
+          years_experience?: number
         }
         Update: {
           base_location?: unknown
+          bio?: string | null
           coverage_radius_meters?: number
           created_at?: string
+          dni?: string | null
           dni_encrypted?: string | null
+          dni_hash?: string | null
           dni_photo_url?: string | null
           id?: string
+          is_available?: boolean
           is_new?: boolean
           jobs_completed?: number
+          onboarding_done?: boolean
           payout_phone?: string | null
           rating_avg?: number
           rating_count?: number
+          rejection_reason?: string | null
           selfie_url?: string | null
           status?: Database["public"]["Enums"]["tech_status"]
           updated_at?: string
           weighted_rating?: number
+          years_experience?: number
         }
         Relationships: [
           {
@@ -838,6 +893,50 @@ export type Database = {
       }
     }
     Functions: {
+      aceptar_oferta: {
+        Args: { p_offer_id: string; p_price: number }
+        Returns: string
+      }
+      auto_confirmar_trabajos: { Args: never; Returns: number }
+      avanzar_trabajo: {
+        Args: { p_foto_url?: string; p_nuevo: string; p_request_id: string }
+        Returns: undefined
+      }
+      cambiar_disponibilidad: {
+        Args: { p_disponible: boolean }
+        Returns: undefined
+      }
+      cancelar_solicitud: {
+        Args: { p_motivo?: string; p_request_id: string }
+        Returns: undefined
+      }
+      candidatos_para_solicitud: {
+        Args: { p_radius_meters: number; p_request_id: string }
+        Returns: {
+          distance_meters: number
+          technician_id: string
+        }[]
+      }
+      confirmar_trabajo: {
+        Args: { p_comment?: string; p_request_id: string; p_score: number }
+        Returns: undefined
+      }
+      crear_solicitud: {
+        Args: {
+          p_address: string
+          p_description: string
+          p_lat: number
+          p_lng: number
+          p_trade_id: string
+          p_urgency?: string
+        }
+        Returns: string
+      }
+      ejecutar_ronda_matching: {
+        Args: { p_request_id: string }
+        Returns: number
+      }
+      expirar_ofertas_vencidas: { Args: never; Returns: number }
       find_nearby_technicians: {
         Args: { p_radius_meters: number; p_request_id: string }
         Returns: {
@@ -845,11 +944,44 @@ export type Database = {
           technician_id: string
         }[]
       }
+      generar_liquidaciones: { Args: never; Returns: number }
+      guardar_perfil_tecnico: {
+        Args: {
+          p_bio: string
+          p_dni: string
+          p_experiencia: number
+          p_lat: number
+          p_lng: number
+          p_payout_phone: string
+          p_radio: number
+          p_trade_ids: string[]
+        }
+        Returns: undefined
+      }
       is_admin: { Args: never; Returns: boolean }
       is_job_participant: { Args: { p_job_id: string }; Returns: boolean }
+      marcar_liquidacion_pagada: {
+        Args: { p_payout_id: string; p_referencia: string }
+        Returns: undefined
+      }
+      marcar_notificaciones_leidas: {
+        Args: { p_ids?: string[] }
+        Returns: number
+      }
+      notificar: {
+        Args: { p_payload?: Json; p_recipient_id: string; p_type: string }
+        Returns: undefined
+      }
       owns_request: { Args: { p_request_id: string }; Returns: boolean }
+      puede_ver_perfil: { Args: { p_other_id: string }; Returns: boolean }
+      rechazar_oferta: { Args: { p_offer_id: string }; Returns: undefined }
+      revisar_tecnico: {
+        Args: { p_aprobar: boolean; p_motivo?: string; p_technician_id: string }
+        Returns: undefined
+      }
       shares_job_with: { Args: { p_other_id: string }; Returns: boolean }
       was_offered_request: { Args: { p_request_id: string }; Returns: boolean }
+      yasta_param: { Args: { p_clave: string }; Returns: number }
     }
     Enums: {
       channel_type: "push" | "whatsapp" | "email"
